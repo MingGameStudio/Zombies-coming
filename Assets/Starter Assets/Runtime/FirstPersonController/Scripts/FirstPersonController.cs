@@ -51,6 +51,26 @@ namespace StarterAssets
 		[Tooltip("How far in degrees can you move the camera down")]
 		public float BottomClamp = -90.0f;
 
+		[Header("Shooting Audio")]
+		[Tooltip("Sound played when the left mouse button is clicked")]
+		public AudioClip ShootingSound;
+
+		[Header("Shooting VFX")]
+		[Tooltip("Particle effect prefab instantiated on every shot")]
+		public GameObject ShootingVfxPrefab;
+		[Tooltip("Position and rotation for the effect, such as an empty object at the gun muzzle. Defaults to the player transform when unassigned.")]
+		public Transform ShootingVfxSpawnPoint;
+		[Min(0.01f)]
+		[Tooltip("Seconds before the spawned effect is destroyed. Set long enough for all particles to finish.")]
+		public float ShootingVfxLifetime = 2.0f;
+
+		[Header("Impact VFX")]
+		[Tooltip("Particle effect prefab instantiated when a shot hits an object tagged Target. Its local forward (+Z) axis faces away from the surface.")]
+		public GameObject ImpactVfxPrefab;
+		[Min(0.01f)]
+		[Tooltip("Seconds before the impact effect is destroyed. Set long enough for all particles to finish.")]
+		public float ImpactVfxLifetime = 2.0f;
+
 		// cinemachine
 		private float _cinemachineTargetPitch;
 
@@ -71,6 +91,7 @@ namespace StarterAssets
 		private CharacterController _controller;
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
+		private AudioSource _shootingAudioSource;
 
 		private const float _threshold = 0.01f;
 
@@ -88,6 +109,13 @@ namespace StarterAssets
 
 		private void Awake()
 		{
+			_shootingAudioSource = GetComponent<AudioSource>();
+			if (_shootingAudioSource == null)
+			{
+				_shootingAudioSource = gameObject.AddComponent<AudioSource>();
+				_shootingAudioSource.playOnAwake = false;
+			}
+
 			// get a reference to our main camera
 			if (_mainCamera == null)
 			{
@@ -112,9 +140,85 @@ namespace StarterAssets
 
 		private void Update()
 		{
+			#if ENABLE_INPUT_SYSTEM
+			if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
+			#else
+			if (Input.GetMouseButtonDown(0))
+			#endif
+			{
+				LockCursor();
+				Shoot();
+				if (ShootingSound != null)
+				{
+					_shootingAudioSource.PlayOneShot(ShootingSound);
+				}
+			}
+
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
+		}
+
+		private void Shoot()
+		{
+			PlayShootingVfx();
+
+			if (_mainCamera == null)
+			{
+				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+			}
+
+			if (_mainCamera == null || !_mainCamera.TryGetComponent(out Camera camera)) return;
+
+			Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
+			if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.CompareTag("Target"))
+			{
+				PlayImpactVfx(hit);
+				Destroy(hit.collider.gameObject);
+			}
+		}
+
+		private void PlayImpactVfx(RaycastHit hit)
+		{
+			if (ImpactVfxPrefab == null) return;
+
+			// Keep the effect independent of the target so destroying it does not remove the particles.
+			GameObject effect = Instantiate(ImpactVfxPrefab, hit.point, Quaternion.FromToRotation(Vector3.forward, hit.normal));
+			effect.SetActive(true);
+
+			foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>())
+			{
+				particles.Play(false);
+			}
+
+			Destroy(effect, Mathf.Max(0.01f, ImpactVfxLifetime));
+		}
+
+		private void PlayShootingVfx()
+		{
+			if (ShootingVfxPrefab == null) return;
+
+			Transform spawnPoint = ShootingVfxSpawnPoint != null ? ShootingVfxSpawnPoint : transform;
+			GameObject effect = Instantiate(ShootingVfxPrefab, spawnPoint.position, spawnPoint.rotation);
+			effect.SetActive(true);
+
+			// Explicitly play each system, including prefabs with Play On Awake disabled.
+			foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>())
+			{
+				particles.Play(false);
+			}
+
+			Destroy(effect, Mathf.Max(0.01f, ShootingVfxLifetime));
+		}
+
+		private void LockCursor()
+		{
+			Cursor.lockState = CursorLockMode.Locked;
+			Cursor.visible = false;
+			if (_input != null)
+			{
+				_input.cursorLocked = true;
+			}
 		}
 
 		private void LateUpdate()
