@@ -92,6 +92,8 @@ namespace StarterAssets
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
 		private AudioSource _shootingAudioSource;
+		private CameraRecoil _cameraRecoil;
+		[SerializeField] private GunRecoil _gunRecoil;
 
 		private const float _threshold = 0.01f;
 
@@ -127,6 +129,7 @@ namespace StarterAssets
 		{
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
+			_cameraRecoil = CinemachineCameraTarget.GetComponentInChildren<CameraRecoil>();
 #if ENABLE_INPUT_SYSTEM
 			_playerInput = GetComponent<PlayerInput>();
 #else
@@ -176,6 +179,9 @@ namespace StarterAssets
 				PlayImpactVfx(hit);
 				Destroy(hit.collider.gameObject);
 			}
+
+			_cameraRecoil?.Fire();
+			_gunRecoil?.Fire();
 		}
 
 		private void PlayImpactVfx(RaycastHit hit)
