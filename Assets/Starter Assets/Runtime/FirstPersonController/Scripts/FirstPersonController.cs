@@ -92,6 +92,8 @@ namespace StarterAssets
 		private StarterAssetsInputs _input;
 		private GameObject _mainCamera;
 		private AudioSource _shootingAudioSource;
+		private CameraRecoil _cameraRecoil;
+		private GunRecoil _gunRecoil;
 
 		private const float _threshold = 0.01f;
 
@@ -127,6 +129,14 @@ namespace StarterAssets
 		{
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
+			if (_mainCamera != null)
+			{
+				_gunRecoil = _mainCamera.GetComponentInChildren<GunRecoil>();
+			}
+			if (CinemachineCameraTarget != null)
+			{
+				_cameraRecoil = CinemachineCameraTarget.GetComponentInChildren<CameraRecoil>();
+			}
 #if ENABLE_INPUT_SYSTEM
 			_playerInput = GetComponent<PlayerInput>();
 #else
@@ -162,6 +172,15 @@ namespace StarterAssets
 		private void Shoot()
 		{
 			PlayShootingVfx();
+			if (_gunRecoil != null)
+			{
+				_gunRecoil.Recoil();
+			}
+
+			if (_cameraRecoil != null)
+			{
+				_cameraRecoil.Recoil();
+			}
 
 			if (_mainCamera == null)
 			{
@@ -247,8 +266,9 @@ namespace StarterAssets
 				// clamp our pitch rotation
 				_cinemachineTargetPitch = ClampAngle(_cinemachineTargetPitch, BottomClamp, TopClamp);
 
-				// Update Cinemachine camera target pitch
-				CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch, 0.0f, 0.0f);
+				// Preserve recoil when this controller overwrites the camera target's rotation.
+				float recoilOffset = _cameraRecoil != null ? _cameraRecoil.GetRecoilOffset(CinemachineCameraTarget.transform) : 0f;
+				CinemachineCameraTarget.transform.localRotation = Quaternion.Euler(_cinemachineTargetPitch - recoilOffset, 0.0f, 0.0f);
 
 				// rotate the player left and right
 				transform.Rotate(Vector3.up * _rotationVelocity);
