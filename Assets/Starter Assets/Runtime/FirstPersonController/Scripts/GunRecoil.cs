@@ -2,6 +2,7 @@ using UnityEngine;
 
 public class GunRecoil : MonoBehaviour
 {
+<<<<<<< HEAD
     [Tooltip("Gun to move in its parent's local space. Leave unassigned to use this object.")]
     public Transform target;
 
@@ -58,5 +59,30 @@ public class GunRecoil : MonoBehaviour
         }
 
         currentRecoil = newRecoil;
+=======
+    [Min(0f)] public float kickDistance = 0.08f;
+    [Min(0f)] public float returnSpeed = 14f;
+    [Min(0f)] public float maxKickDistance = 0.16f;
+
+    private Vector3 _initialLocalPosition;
+
+    private void Awake()
+    {
+        _initialLocalPosition = transform.localPosition;
+    }
+
+    public void Fire()
+    {
+        Vector3 position = transform.localPosition;
+        position.z = Mathf.Max(position.z - kickDistance,
+            _initialLocalPosition.z - maxKickDistance);
+        transform.localPosition = position;
+    }
+
+    private void LateUpdate()
+    {
+        transform.localPosition = Vector3.Lerp(transform.localPosition,
+            _initialLocalPosition, returnSpeed * Time.deltaTime);
+>>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa
     }
 }
