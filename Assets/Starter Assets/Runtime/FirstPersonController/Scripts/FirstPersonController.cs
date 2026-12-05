@@ -93,11 +93,8 @@ namespace StarterAssets
 		private GameObject _mainCamera;
 		private AudioSource _shootingAudioSource;
 		private CameraRecoil _cameraRecoil;
-<<<<<<< HEAD
+
 		private GunRecoil _gunRecoil;
-=======
-		[SerializeField] private GunRecoil _gunRecoil;
->>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa
 
 		private const float _threshold = 0.01f;
 
@@ -133,7 +130,6 @@ namespace StarterAssets
 		{
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
-<<<<<<< HEAD
 			if (_mainCamera != null)
 			{
 				_gunRecoil = _mainCamera.GetComponentInChildren<GunRecoil>();
@@ -142,9 +138,7 @@ namespace StarterAssets
 			{
 				_cameraRecoil = CinemachineCameraTarget.GetComponentInChildren<CameraRecoil>();
 			}
-=======
-			_cameraRecoil = CinemachineCameraTarget.GetComponentInChildren<CameraRecoil>();
->>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa
+
 #if ENABLE_INPUT_SYSTEM
 			_playerInput = GetComponent<PlayerInput>();
 #else
@@ -204,8 +198,8 @@ namespace StarterAssets
 				Destroy(hit.collider.gameObject);
 			}
 
-			_cameraRecoil?.Fire();
-			_gunRecoil?.Fire();
+			//_cameraRecoil?.Fire();
+			//_gunRecoil?.Fire();
 		}
 
 		private void PlayImpactVfx(RaycastHit hit)

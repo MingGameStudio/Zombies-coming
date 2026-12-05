@@ -1,6 +1,5 @@
 using UnityEngine;
 
-<<<<<<< HEAD
 public class CameraRecoil : MonoBehaviour
 {
     [Tooltip("Object to rotate in its local space. Leave unassigned to use this object.")]
@@ -69,27 +68,3 @@ public class CameraRecoil : MonoBehaviour
         currentRecoil = newRecoil;
     }
 }
-=======
-// Update the recoil pivot before Cinemachine samples its follow target.
-[DefaultExecutionOrder(-100)]
-public class CameraRecoil : MonoBehaviour
-{
-    [Min(0f)] public float kickAngle = 2f;
-    [Min(0f)] public float recoverySpeed = 10f;
-    [Min(0f)] public float maxKick = 8f;
-
-    private float _recoil;
-
-    public void Fire()
-    {
-        _recoil = Mathf.Clamp(_recoil + kickAngle, 0f, maxKick);
-    }
-
-    private void LateUpdate()
-    {
-        // Negative local X pitches the camera upwards. Apply the full kick first.
-        transform.localRotation = Quaternion.Euler(-_recoil, 0f, 0f);
-        _recoil = Mathf.MoveTowards(_recoil, 0f, recoverySpeed * Time.deltaTime);
-    }
-}
->>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa

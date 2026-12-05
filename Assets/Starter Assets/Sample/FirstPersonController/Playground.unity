@@ -180,11 +180,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: d82b4c40cf99548dda05ef400c130533, type: 3}
       insertIndex: -1
-<<<<<<< HEAD
       addedObject: {fileID: 1177826951}
-=======
-      addedObject: {fileID: 1900000012}
->>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa
   m_SourcePrefab: {fileID: 100100000, guid: d82b4c40cf99548dda05ef400c130533, type: 3}
 --- !u!1 &121940440
 GameObject:
@@ -2045,11 +2041,7 @@ PrefabInstance:
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4135013735270702856, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
       insertIndex: -1
-<<<<<<< HEAD
       addedObject: {fileID: 1956715127}
-=======
-      addedObject: {fileID: 1900000002}
->>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c5efc39a8aaf6e64ea40e9ad573e9b47, type: 3}
 --- !u!114 &5393215579111688472 stripped
@@ -2158,11 +2150,7 @@ PrefabInstance:
     - target: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: Target.TrackingTarget
       value: 
-<<<<<<< HEAD
       objectReference: {fileID: 1956715127}
-=======
-      objectReference: {fileID: 1900000002}
->>>>>>> 0c1684ff6366f11438946e978c2751edf65f06fa
     - target: {fileID: 1322753380729825397, guid: 9c489a8547f4d9e4387da15a4ff82c81, type: 3}
       propertyPath: Target.CustomLookAtTarget
       value: 1
