@@ -4,12 +4,12 @@ using TMPro;
 public class GameUI : MonoBehaviour
 {
     public TextMeshProUGUI scoreTimeText;
-    private GameSta gameState;
+    private GameState gameState;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        gameState = FindObjectOfType<GameSta>();
+        gameState = FindObjectOfType<GameState>();
     }
 
     // Update is called once per frame

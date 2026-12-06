@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+using UnityEngine;
+using Unity.Cinemachine;
 #if ENABLE_INPUT_SYSTEM
 using UnityEngine.InputSystem;
 #endif
@@ -51,6 +52,14 @@ namespace StarterAssets
 		[Tooltip("How far in degrees can you move the camera down")]
 		public float BottomClamp = -90.0f;
 
+		[Header("Aiming")]
+		[Tooltip("Field of view while aiming")]
+		[Min(1.0f)]
+		public float AimFieldOfView = 25.0f;
+		[Tooltip("Speed of the field-of-view transition")]
+		[Min(0.01f)]
+		public float AimFieldOfViewChangeSpeed = 12.0f;
+
 		[Header("Shooting Audio")]
 		[Tooltip("Sound played when the left mouse button is clicked")]
 		public AudioClip ShootingSound;
@@ -93,7 +102,9 @@ namespace StarterAssets
 		private GameObject _mainCamera;
 		private AudioSource _shootingAudioSource;
 		private CameraRecoil _cameraRecoil;
-		[SerializeField] private GameState _gameState;
+		private CinemachineCamera _cinemachineCamera;
+		private GameState _gameState;
+		private float _defaultFieldOfView;
 
 		private GunRecoil _gunRecoil;
 
@@ -131,18 +142,16 @@ namespace StarterAssets
 		{
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
-			if (_gameState == null)
-			{
-				_gameState = FindObjectOfType<GameState>();
-			}
-			if (_gameState == null)
-			{
-				Debug.LogError("No GameState component was found. Shooting and reloading are unavailable.", this);
-			}
 			if (_mainCamera != null)
 			{
 				_gunRecoil = _mainCamera.GetComponentInChildren<GunRecoil>();
 			}
+			_cinemachineCamera = FindFirstObjectByType<CinemachineCamera>();
+			if (_cinemachineCamera != null)
+			{
+				_defaultFieldOfView = _cinemachineCamera.Lens.FieldOfView;
+			}
+			_gameState = FindFirstObjectByType<GameState>();
 			if (CinemachineCameraTarget != null)
 			{
 				_cameraRecoil = CinemachineCameraTarget.GetComponentInChildren<CameraRecoil>();
@@ -162,25 +171,28 @@ namespace StarterAssets
 		private void Update()
 		{
 			#if ENABLE_INPUT_SYSTEM
+			bool isAiming = Mouse.current != null && Mouse.current.rightButton.isPressed;
+			#else
+			bool isAiming = Input.GetMouseButton(1);
+			#endif
+			if (_gameState != null)
+			{
+				_gameState.isAiming = isAiming;
+			}
+			UpdateAimFieldOfView(isAiming);
+
+			#if ENABLE_INPUT_SYSTEM
 			if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame)
 			#else
 			if (Input.GetMouseButtonDown(0))
 			#endif
 			{
 				LockCursor();
-				if (Shoot() && ShootingSound != null)
+				Shoot();
+				if (ShootingSound != null)
 				{
 					_shootingAudioSource.PlayOneShot(ShootingSound);
 				}
-			}
-
-			#if ENABLE_INPUT_SYSTEM
-			if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
-			#else
-			if (Input.GetKeyDown(KeyCode.R))
-			#endif
-			{
-				_gameState?.StartReload();
 			}
 
 			JumpAndGravity();
@@ -188,14 +200,20 @@ namespace StarterAssets
 			Move();
 		}
 
-		private bool Shoot()
+		private void UpdateAimFieldOfView(bool isAiming)
 		{
-			if (_gameState == null || _gameState.IsReloading || _gameState.bulletsNumber <= 0)
-			{
-				return false;
-			}
+			if (_cinemachineCamera == null) return;
 
-			_gameState.bulletsNumber--;
+			var lens = _cinemachineCamera.Lens;
+			float targetFieldOfView = isAiming
+				? Mathf.Min(AimFieldOfView, _defaultFieldOfView)
+				: _defaultFieldOfView;
+			lens.FieldOfView = Mathf.Lerp(lens.FieldOfView, targetFieldOfView, Time.deltaTime * AimFieldOfViewChangeSpeed);
+			_cinemachineCamera.Lens = lens;
+		}
+
+		private void Shoot()
+		{
 			PlayShootingVfx();
 			if (_gunRecoil != null)
 			{
@@ -212,7 +230,7 @@ namespace StarterAssets
 				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
 			}
 
-			if (_mainCamera == null || !_mainCamera.TryGetComponent(out Camera camera)) return true;
+			if (_mainCamera == null || !_mainCamera.TryGetComponent(out Camera camera)) return;
 
 			Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 			if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.CompareTag("Target"))
@@ -223,7 +241,6 @@ namespace StarterAssets
 
 			//_cameraRecoil?.Fire();
 			//_gunRecoil?.Fire();
-			return true;
 		}
 
 		private void PlayImpactVfx(RaycastHit hit)

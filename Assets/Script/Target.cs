@@ -16,7 +16,7 @@ public class Target : MonoBehaviour
 
     void OnDestroy()
     {
-        GameSta gameState = FindObjectOfType<GameSta>();
+        GameState gameState = FindObjectOfType<GameState>();
         if (gameState != null)
         {
             gameState.score++;

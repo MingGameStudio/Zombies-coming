@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class GameState : MonoBehaviour
+public class GameSta : MonoBehaviour
 {
     public int score;
     public float timeSpent;
@@ -10,7 +10,6 @@ public class GameState : MonoBehaviour
     public int bulletsNumber;
     public int maxBulletsNumber = 10;
     public bool isAiming;
-    public bool IsReloading => reloadTimer > 0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,16 +39,5 @@ public class GameState : MonoBehaviour
                 reloadTimer = 0f;
             }
         }
-
-    }
-
-    public void StartReload()
-    {
-        if (IsReloading || bulletsNumber >= maxBulletsNumber)
-        {
-            return;
-        }
-
-        reloadTimer = reloadTime;
     }
 }
