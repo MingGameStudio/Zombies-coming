@@ -93,6 +93,7 @@ namespace StarterAssets
 		private GameObject _mainCamera;
 		private AudioSource _shootingAudioSource;
 		private CameraRecoil _cameraRecoil;
+		[SerializeField] private GameState _gameState;
 
 		private GunRecoil _gunRecoil;
 
@@ -130,6 +131,14 @@ namespace StarterAssets
 		{
 			_controller = GetComponent<CharacterController>();
 			_input = GetComponent<StarterAssetsInputs>();
+			if (_gameState == null)
+			{
+				_gameState = FindObjectOfType<GameState>();
+			}
+			if (_gameState == null)
+			{
+				Debug.LogError("No GameState component was found. Shooting and reloading are unavailable.", this);
+			}
 			if (_mainCamera != null)
 			{
 				_gunRecoil = _mainCamera.GetComponentInChildren<GunRecoil>();
@@ -159,11 +168,19 @@ namespace StarterAssets
 			#endif
 			{
 				LockCursor();
-				Shoot();
-				if (ShootingSound != null)
+				if (Shoot() && ShootingSound != null)
 				{
 					_shootingAudioSource.PlayOneShot(ShootingSound);
 				}
+			}
+
+			#if ENABLE_INPUT_SYSTEM
+			if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+			#else
+			if (Input.GetKeyDown(KeyCode.R))
+			#endif
+			{
+				_gameState?.StartReload();
 			}
 
 			JumpAndGravity();
@@ -171,8 +188,14 @@ namespace StarterAssets
 			Move();
 		}
 
-		private void Shoot()
+		private bool Shoot()
 		{
+			if (_gameState == null || _gameState.IsReloading || _gameState.bulletsNumber <= 0)
+			{
+				return false;
+			}
+
+			_gameState.bulletsNumber--;
 			PlayShootingVfx();
 			if (_gunRecoil != null)
 			{
@@ -189,7 +212,7 @@ namespace StarterAssets
 				_mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
 			}
 
-			if (_mainCamera == null || !_mainCamera.TryGetComponent(out Camera camera)) return;
+			if (_mainCamera == null || !_mainCamera.TryGetComponent(out Camera camera)) return true;
 
 			Ray ray = camera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0f));
 			if (Physics.Raycast(ray, out RaycastHit hit) && hit.collider.CompareTag("Target"))
@@ -200,6 +223,7 @@ namespace StarterAssets
 
 			//_cameraRecoil?.Fire();
 			//_gunRecoil?.Fire();
+			return true;
 		}
 
 		private void PlayImpactVfx(RaycastHit hit)

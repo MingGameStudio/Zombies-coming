@@ -867,8 +867,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.0053280536, y: 0.84088266, z: -0.5411273, w: -0.008324446}
-  m_LocalPosition: {x: -13.770346, y: 13.514456, z: 6.740954}
+  m_LocalRotation: {x: 0.054827213, y: -0.9451231, z: 0.23279095, w: 0.2225866}
+  m_LocalPosition: {x: 14.9985895, y: 16.915533, z: 23.208344}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1614,6 +1614,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CastleController
   maxHealth: 100
   currentHealth: 0
+  healthSlider: {fileID: 1598627288}
 --- !u!4 &672302345 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 8dcd1f4c4a12a400bbd4356888274a43, type: 3}
@@ -2673,6 +2674,55 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: f7bbffd48636244abbc2ffcdd74df492, type: 3}
   m_PrefabInstance: {fileID: 1438777316}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1137021555
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1137021557}
+  - component: {fileID: 1137021556}
+  m_Layer: 0
+  m_Name: Slime animie
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1137021556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137021555}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 979a459b7bc944313bb9f35d7f8b46da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::animiecontroller
+  moveSpeed: 3
+  enemyPath: {fileID: 1405513129}
+  castle: {fileID: 0}
+  castleDamage: 10
+--- !u!4 &1137021557
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137021555}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.2212012, y: 0.0012905195, z: 0.03422475}
+  m_LocalScale: {x: 0.5, y: 0.5, z: 0.5}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1188120191}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1141509374
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2885,22 +2935,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
   m_PrefabInstance: {fileID: 2128278813}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1188120187
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1188120186}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 979a459b7bc944313bb9f35d7f8b46da, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::animiecontroller
-  moveSpeed: 3
-  enemyPath: {fileID: 1405513129}
-  castle: {fileID: 0}
-  castleDamage: 10
 --- !u!95 &1188120188
 Animator:
   serializedVersion: 7
@@ -2923,6 +2957,11 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!4 &1188120191 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
+  m_PrefabInstance: {fileID: 2128278813}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1192018231
 GameObject:
   m_ObjectHideFlags: 0
@@ -3736,7 +3775,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 3}
-  m_SizeDelta: {x: 20, y: 5}
+  m_SizeDelta: {x: 10, y: 2}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1600047077
 MonoBehaviour:
@@ -4374,7 +4413,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 1137021557}
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalScale.x
@@ -4390,15 +4429,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.2212012
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0012905195
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0.03422475
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4406,7 +4445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       propertyPath: m_LocalRotation.y
@@ -4448,9 +4487,6 @@ PrefabInstance:
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1188120187}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 76205c56da9bb48998dcdeef7b84d158, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1188120188}
@@ -4535,7 +4571,7 @@ SceneRoots:
   - {fileID: 840136001}
   - {fileID: 1158052985}
   - {fileID: 672302340}
-  - {fileID: 2128278813}
+  - {fileID: 1137021557}
   - {fileID: 1192018232}
   - {fileID: 1758145498}
   - {fileID: 227349120}
