@@ -195,6 +195,11 @@ namespace StarterAssets
 				}
 			}
 
+			if (Keyboard.current != null && Keyboard.current.rKey.wasPressedThisFrame)
+			{
+				_gameState?.StartReload();
+			}
+
 			JumpAndGravity();
 			GroundedCheck();
 			Move();
@@ -214,6 +219,12 @@ namespace StarterAssets
 
 		private void Shoot()
 		{
+			if (_gameState == null || _gameState.IsReloading || _gameState.bulletsNumber <= 0)
+			{
+				return;
+			}
+			_gameState.bulletsNumber--;
+
 			PlayShootingVfx();
 			if (_gunRecoil != null)
 			{
